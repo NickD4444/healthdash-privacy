@@ -1,0 +1,2 @@
+# healthdash-privacy
+Privacy Policy
