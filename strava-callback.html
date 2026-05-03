@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HealthDash - Connecting Strava...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .logo { font-size: 48px; }
+    h1 { font-size: 20px; font-weight: 600; margin: 0; }
+    p { font-size: 14px; color: #8a8a8e; margin: 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="logo">⚡</div>
+  <h1>Connecting Strava...</h1>
+  <p>You can close this screen and return to HealthDash.</p>
+
+  <script>
+    // Parse URL params
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const state = params.get('state');
+
+    if (code) {
+      // Redirect back to the app with the code
+      const appUrl = 'healthdash://callback?code=' + encodeURIComponent(code) + (state ? '&state=' + encodeURIComponent(state) : '');
+      window.location.href = appUrl;
+    } else if (error) {
+      document.querySelector('h1').textContent = 'Connection cancelled';
+      document.querySelector('p').textContent = 'You can close this screen and return to HealthDash.';
+      // Still redirect so the app knows
+      setTimeout(() => {
+        window.location.href = 'healthdash://callback?error=' + encodeURIComponent(error);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
+
